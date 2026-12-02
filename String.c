@@ -63,6 +63,13 @@ static void String_set_length(String *self, size_t new_length)
     self->data[self->length] = '\0';//For char_strings compatibility
 }
 
+void String_cut_at_len(String *self, size_t new_length)
+{
+	if(new_length >= self->length)
+		return;
+	String_set_length(self, new_length);
+}
+
 void String_empty(String *self)
 {
     String_set_length(self, 0);
