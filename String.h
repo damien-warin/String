@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Damien Warin
+ * SPDX-License-Identifier: MIT
+ */
 #ifndef __STRING_H__
 #define __STRING_H__
 

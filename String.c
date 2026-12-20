@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Damien Warin
+ * SPDX-License-Identifier: MIT
+ */
 #include <string.h>
 #include <String.h>
 #include <stdlib.h>
