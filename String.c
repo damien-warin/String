@@ -147,10 +147,28 @@ int String_compare_with_char_string(const String *self, const char *other)
     return strcmp(char_self, other);
 }
 
+int String_case_compare_with_other(const String *self, const String *other)
+{
+    const char *char_self = String_get_char_string(self), *char_other = String_get_char_string(other);
+    return strcasecmp(char_self, char_other);
+}
+
+int String_case_compare_with_char_string(const String *self, const char *other)
+{
+    const char *char_self = String_get_char_string(self);
+    return strcasecmp(char_self, other);
+}
+
 char *String_find_string(const String *self, const char *other)
 {
     const char *char_self = String_get_char_string(self);
 	return strstr(char_self, other);
+}
+
+char *String_case_find_string(const String *self, const char *other)
+{
+    const char *char_self = String_get_char_string(self);
+	return strcasestr(char_self, other);
 }
 
 int String_do_end_with_other(const String *self, const String *other)
@@ -163,6 +181,16 @@ int String_do_end_with_char_string(const String *self, const char *other)
     return String_do_end_with_data(self, strlen(other), other);
 }
 
+int String_do_case_end_with_other(const String *self, const String *other)
+{
+    return String_do_case_end_with_data(self, String_get_length(other), String_get_char_string(other));
+}
+
+int String_do_case_end_with_char_string(const String *self, const char *other)
+{
+    return String_do_case_end_with_data(self, strlen(other), other);
+}
+
 int String_do_end_with_data(const String *self, const size_t length, const void *data)
 {
     if(length > String_get_length(self))
@@ -171,6 +199,17 @@ int String_do_end_with_data(const String *self, const size_t length, const void 
     {
         const char *char_self = String_get_char_string(self), *char_other = (char*)data;;
         return strcmp(char_self + String_get_length(self) - length, char_other);
+    }
+}
+
+int String_do_case_end_with_data(const String *self, const size_t length, const void *data)
+{
+    if(length > String_get_length(self))
+        return -1;
+    else
+    {
+        const char *char_self = String_get_char_string(self), *char_other = (char*)data;;
+        return strcasecmp(char_self + String_get_length(self) - length, char_other);
     }
 }
 
